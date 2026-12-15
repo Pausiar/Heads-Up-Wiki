@@ -22,7 +22,7 @@ export function Footer() {
           </div>
 
           <nav aria-label="Enlaces del pie" className="flex flex-wrap justify-center gap-x-4 gap-y-2 md:ml-auto md:max-w-md md:justify-end">
-            {site.nav.map((item) => (
+            {[...site.nav, ...site.extra].map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

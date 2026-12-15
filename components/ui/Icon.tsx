@@ -21,9 +21,27 @@ export type IconName =
   | "check"
   | "info"
   | "warning"
-  | "tip";
+  | "tip"
+  | "people"
+  | "gamepad";
 
 const paths: Record<IconName, React.ReactNode> = {
+  people: (
+    <>
+      <circle cx="9" cy="8" r="3" />
+      <path d="M3.5 20a5.5 5.5 0 0 1 11 0" />
+      <circle cx="17" cy="9" r="2.4" />
+      <path d="M16 14.2A4.6 4.6 0 0 1 21 19" />
+    </>
+  ),
+  gamepad: (
+    <>
+      <path d="M7 7h10a4 4 0 0 1 4 4v2.5a3.5 3.5 0 0 1-6 2.5l-1-1.5h-4L9 16a3.5 3.5 0 0 1-6-2.5V11a4 4 0 0 1 4-4z" />
+      <path d="M8 10v3M6.5 11.5h3" />
+      <circle cx="15.5" cy="10.5" r=".9" fill="currentColor" />
+      <circle cx="17.5" cy="12.5" r=".9" fill="currentColor" />
+    </>
+  ),
   home: (
     <>
       <path d="M3 11l9-7 9 7" />

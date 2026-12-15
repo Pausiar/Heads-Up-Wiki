@@ -14,6 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/enemigos", priority: 0.9 },
     { path: "/objetos", priority: 0.9 },
     { path: "/mundo", priority: 0.8 },
+    { path: "/personajes", priority: 0.8 },
+    { path: "/modos", priority: 0.8 },
     { path: "/historia", priority: 0.8 },
     { path: "/actualizaciones", priority: 0.5 },
     { path: "/peligros/enjambre", priority: 0.4 },

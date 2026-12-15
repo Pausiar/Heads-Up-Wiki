@@ -8,9 +8,13 @@ export const site = {
   nav: [
     { href: "/", label: "Inicio", icon: "home" as const },
     { href: "/guia", label: "Guía", icon: "book" as const },
+    { href: "/mundo", label: "Mundo", icon: "leaf" as const },
+    { href: "/personajes", label: "Personajes", icon: "people" as const },
     { href: "/enemigos", label: "Enemigos", icon: "monster" as const },
     { href: "/objetos", label: "Objetos", icon: "gear" as const },
-    { href: "/mundo", label: "Mundo", icon: "leaf" as const },
+    { href: "/modos", label: "Modos", icon: "gamepad" as const },
+  ],
+  extra: [
     { href: "/historia", label: "Historia", icon: "flag" as const },
     { href: "/actualizaciones", label: "Actualizaciones", icon: "megaphone" as const },
   ],

@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { HeroScene } from "@/components/art/HeroScene";
-import { CategoryArt } from "@/components/art/CategoryArt";
 import { HeroSearch } from "@/components/site/HeroSearch";
 import { PageShell, SectionHeading, Tag, RelatedLink } from "@/components/ui/Primitives";
 import { EnemyCard, ItemCard, UpdateList } from "@/components/cards/Cards";
-import { Duck } from "@/components/art/Duck";
+import { asset } from "@/lib/asset";
 import { Icon } from "@/components/ui/Icon";
 import { enemies } from "@/lib/content/enemies";
 import { getItem } from "@/lib/content/items";
@@ -19,36 +17,11 @@ export const metadata: Metadata = {
 };
 
 const categories = [
-  {
-    variant: "enemigos" as const,
-    title: "Enemigos",
-    description: "Champi, El Orejas y el resto del bestiario.",
-    href: "/enemigos",
-  },
-  {
-    variant: "objetos" as const,
-    title: "Objetos",
-    description: "Mochila, linterna y herramientas.",
-    href: "/objetos",
-  },
-  {
-    variant: "mundo" as const,
-    title: "Mundo",
-    description: "Bosque, río y cascada.",
-    href: "/mundo",
-  },
-  {
-    variant: "supervivencia" as const,
-    title: "Supervivencia",
-    description: "Fogatas, supervivientes y mecánicas.",
-    href: "/guia",
-  },
-  {
-    variant: "historia" as const,
-    title: "Historia",
-    description: "Del accidente a la gasolinera.",
-    href: "/historia",
-  },
+  { img: "tile-personajes.jpg", title: "Personajes", href: "/personajes" },
+  { img: "tile-enemigos.jpg", title: "Enemigos", href: "/enemigos" },
+  { img: "tile-objetos.jpg", title: "Objetos", href: "/objetos" },
+  { img: "tile-mundo.jpg", title: "Mundo", href: "/mundo" },
+  { img: "tile-modos.jpg", title: "Modos", href: "/modos" },
 ];
 
 export default function HomePage() {
@@ -58,89 +31,60 @@ export default function HomePage() {
 
   return (
     <PageShell className="pb-4">
-      <section
-        aria-labelledby="hero-title"
-        className="relative overflow-hidden rounded-[30px] border-4 border-bark-800 shadow-[0_20px_45px_rgba(0,0,0,0.45)]"
-      >
-        <HeroScene className="absolute inset-0 h-full w-full" />
-        <div className="relative bg-gradient-to-b from-forest-950/5 via-transparent to-forest-950/45 px-3 py-7 sm:px-6 sm:py-10 lg:py-14">
-          <div className="mx-auto max-w-2xl">
-            <div className="panel-parchment relative px-5 pb-6 pt-7 sm:px-8 sm:pb-8 sm:pt-8">
-              <span
-                aria-hidden="true"
-                className="absolute -top-2.5 left-1/2 h-6 w-28 -translate-x-1/2 rotate-[-2deg] rounded-[2px] border border-bark-600/30 bg-parch-200/90 shadow-sm"
-              />
-              <p className="flex items-center gap-2 font-display text-[0.7rem] font-extrabold uppercase tracking-[0.2em] text-forest-700">
-                <Duck className="h-6 w-6" />
-                Wiki oficial · cuaderno de campo
-              </p>
-              <h1
-                id="hero-title"
-                className="mt-2 text-balance text-[2rem] leading-[1.02] text-bark-800 sm:text-[2.6rem] lg:text-[3rem]"
-              >
-                ¡Bienvenido a la Wiki de HEADS UP!
-              </h1>
-              <p className="mt-3 text-pretty text-[1.02rem] leading-relaxed text-ink-soft">
-                La guía de supervivencia definitiva. Descubre los peligros del bosque, aprende a utilizar tus
-                herramientas y encuentra la manera de llegar a la gasolinera.
-              </p>
-
-              <div className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap">
-                <Link href="/guia" className="btn btn-primary">
-                  <Icon name="book" className="h-4 w-4" />
-                  Explorar la guía
-                </Link>
-                <Link href="/enemigos" className="btn btn-secondary">
-                  <Icon name="monster" className="h-4 w-4" />
-                  Conocer los peligros
-                </Link>
-              </div>
-
-              <HeroSearch />
-
-              <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-[0.72rem] font-bold uppercase tracking-wide text-bark-600">
-                <span>5 monstruos</span>
-                <span aria-hidden="true">·</span>
-                <span>12 objetos</span>
-                <span aria-hidden="true">·</span>
-                <span>7 tramos</span>
-                <span aria-hidden="true">·</span>
-                <span>1 pato</span>
-              </p>
+      <section aria-labelledby="hero-title" className="relative mt-16 sm:mt-20 lg:mt-24">
+        <div className="mx-auto flex max-w-5xl flex-col items-center gap-6 lg:flex-row lg:justify-center lg:gap-0">
+          <div className="panel-parchment relative z-10 w-full max-w-xl px-6 pb-7 pt-8 text-center sm:px-9 lg:-mr-6">
+            <h1 id="hero-title" className="text-balance text-[2rem] leading-[1.02] text-bark-800 sm:text-[2.6rem]">
+              Bienvenido a la Wiki de HEADS UP!
+            </h1>
+            <p className="mx-auto mt-3 max-w-md text-pretty leading-relaxed text-ink-soft">
+              La guía oficial del juego. Aquí encontrarás toda la información sobre el mundo, los personajes,
+              objetos, enemigos, modos y mucho más.
+            </p>
+            <div className="mt-5 flex flex-col justify-center gap-2.5 sm:flex-row">
+              <Link href="/historia" className="btn btn-secondary">
+                <Icon name="flag" className="h-4 w-4" />
+                ¿Qué es HEADS UP!?
+              </Link>
+              <Link href="/guia" className="btn btn-secondary">
+                <Icon name="book" className="h-4 w-4" />
+                Guía de inicio
+              </Link>
             </div>
+            <HeroSearch />
           </div>
+
+          <figure className="relative w-64 shrink-0 rotate-[5deg] rounded-sm border-[10px] border-b-[26px] border-parch-50 bg-parch-50 shadow-[0_14px_28px_rgba(0,0,0,0.4)] sm:w-80 lg:-mt-10">
+            <span
+              aria-hidden="true"
+              className="absolute -top-4 left-1/2 h-5 w-5 -translate-x-1/2 rounded-full border-2 border-berry-500 bg-berry-400 shadow-[0_3px_3px_rgba(0,0,0,0.4)]"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/img/hero-photo.jpg")} alt="El camino del campamento entre los árboles" className="block aspect-[4/3] w-full object-cover" />
+          </figure>
         </div>
       </section>
 
-      <section aria-labelledby="categorias-title" className="mt-10">
-        <div className="mb-4 flex items-end justify-between gap-3">
-          <div>
-            <p className="mb-1 font-display text-[0.7rem] font-extrabold uppercase tracking-[0.2em] text-lime-300">
-              El tablón del campamento
-            </p>
-            <h2 id="categorias-title" className="text-2xl text-parch-50 sm:text-3xl">
-              <span className="text-carved">¿Qué necesitas consultar?</span>
-            </h2>
-          </div>
-          <span className="hidden font-hand text-lg text-parch-200/70 sm:block">Pasa, ponte cómodo</span>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3.5 sm:gap-4 lg:grid-cols-5">
+      <section aria-labelledby="categorias-title" className="mt-12">
+        <h2 id="categorias-title" className="sr-only">
+          ¿Qué necesitas consultar?
+        </h2>
+        <div className="grid grid-cols-2 gap-3.5 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
           {categories.map((category) => (
-            <Link key={category.href + category.title} href={category.href} className="group block h-full">
-              <article className="panel-wood flex h-full flex-col p-2 transition duration-200 group-hover:-translate-y-1.5 group-hover:shadow-[0_14px_24px_rgba(0,0,0,0.4)]">
-                <div className="frame-art aspect-[4/3] w-full">
-                  <CategoryArt
-                    variant={category.variant}
-                    className="h-full w-full transition duration-500 group-hover:scale-[1.06]"
+            <Link key={category.href} href={category.href} className="group block">
+              <article className="panel-wood overflow-hidden p-1.5 transition duration-200 group-hover:-translate-y-1.5 group-hover:shadow-[0_14px_24px_rgba(0,0,0,0.4)]">
+                <div className="overflow-hidden rounded-lg border-2 border-bark-900/70">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={asset(`/img/${category.img}`)}
+                    alt=""
+                    loading="lazy"
+                    className="aspect-[4/3] w-full object-cover transition duration-500 group-hover:scale-[1.07]"
                   />
                 </div>
-                <div className="mt-2 flex flex-1 flex-col rounded-xl bg-bark-900/30 px-2 py-2 text-center">
-                  <h3 className="font-display text-lg font-extrabold leading-tight text-carved-sm">
-                    {category.title}
-                  </h3>
-                  <p className="mt-0.5 text-[0.72rem] leading-snug text-parch-100/80">{category.description}</p>
-                </div>
+                <h3 className="py-2 text-center font-display text-xl font-extrabold leading-tight text-carved-sm">
+                  {category.title}
+                </h3>
               </article>
             </Link>
           ))}
@@ -179,7 +123,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          <aside aria-labelledby="chuleta-title" className="panel-parchment relative p-5">
+          <aside aria-labelledby="chuleta-title" className="panel-parchment relative self-start p-5">
             <span className="absolute right-4 top-4 rotate-12 font-hand text-2xl text-berry-500/70" aria-hidden="true">
               ¡ojo!
             </span>

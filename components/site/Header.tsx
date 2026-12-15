@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Duck, Rock } from "@/components/art/Duck";
+import { asset } from "@/lib/asset";
 import { Icon, type IconName } from "@/components/ui/Icon";
 import { site } from "@/lib/content/site";
 import { useSearch } from "./SearchProvider";
@@ -20,29 +20,22 @@ export function Header() {
   const isActive = (href: string) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
-    <header className="sticky top-0 z-50">
-      <div className="wood-bar border-b-[5px] border-bark-900">
-        <div className="mx-auto flex max-w-7xl items-center gap-2 px-3 py-2.5 sm:px-5 lg:gap-4">
+    <header className="relative z-50">
+      <div className="mx-auto max-w-[88rem] px-2 pt-2 sm:px-4"><div className="wood-bar rounded-2xl border-[4px] border-bark-900">
+        <div className="flex items-center gap-2 px-3 py-2.5 sm:px-5 lg:gap-3">
           <Link
             href="/"
-            className="group flex shrink-0 items-center gap-2.5"
+            className="relative z-10 -mb-14 mt-1 block w-[8.5rem] shrink-0 transition hover:-rotate-2 sm:-mb-16 sm:w-[10.5rem] lg:-mb-20 lg:w-[13rem]"
             aria-label="HEADS UP! WIKI — Ir al inicio"
           >
-            <span className="relative flex h-12 w-12 items-center justify-center rounded-[14px] border-[3px] border-bark-800 bg-gradient-to-b from-parch-100 to-parch-300 shadow-[inset_0_2px_0_rgba(255,255,255,0.7),0_3px_0_rgba(45,24,8,0.5)] transition group-hover:-rotate-3 sm:h-14 sm:w-14">
-              <Rock className="absolute -left-1 -top-1.5 h-7 w-7 sm:h-8 sm:w-8" />
-              <Duck className="relative mt-1.5 h-8 w-8 sm:mt-2 sm:h-9 sm:w-9" />
-            </span>
-            <span className="leading-none">
-              <span className="block font-display text-[1.35rem] font-extrabold tracking-tight text-carved sm:text-[1.6rem]">
-                HEADS UP!
-              </span>
-              <span className="mt-1 inline-flex items-center gap-1 rounded-md border-2 border-bark-900 bg-sun-500 px-2 py-[1px] font-display text-[0.62rem] font-extrabold uppercase tracking-[0.22em] text-bark-900 shadow-[0_2px_0_rgba(45,24,8,0.6)]">
-                Wiki
-              </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={asset("/img/logo.png")} alt="HEADS UP! Wiki" className="h-auto w-full drop-shadow-[0_6px_6px_rgba(0,0,0,0.45)]" />
+            <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 -rotate-2 rounded-md border-2 border-bark-900 bg-sun-500 px-2.5 py-[1px] font-display text-[0.62rem] font-extrabold uppercase tracking-[0.22em] text-bark-900 shadow-[0_2px_0_rgba(45,24,8,0.6)] sm:text-xs">
+              Wiki
             </span>
           </Link>
 
-          <nav aria-label="Navegación principal" className="ml-1 hidden items-center gap-0 lg:flex xl:gap-0.5">
+          <nav aria-label="Navegación principal" className="ml-1 hidden flex-1 items-center justify-center gap-0 lg:flex xl:gap-0.5">
             {site.nav.map((item) => (
               <Link
                 key={item.href}
@@ -57,7 +50,7 @@ export function Header() {
             ))}
           </nav>
 
-          <div className="ml-auto flex items-center gap-1.5">
+          <div className="ml-auto flex items-center gap-1.5 lg:ml-0">
             <button
               type="button"
               onClick={() => openSearch()}
@@ -83,7 +76,7 @@ export function Header() {
             </button>
           </div>
         </div>
-      </div>
+      </div></div>
 
       {menuOpen && (
         <div id="mobile-nav" className="lg:hidden">

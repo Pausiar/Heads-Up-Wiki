@@ -5,6 +5,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { SearchProvider } from "@/components/site/SearchProvider";
 import { site } from "@/lib/content/site";
+import { asset } from "@/lib/asset";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -67,7 +68,15 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="es" className={`${baloo.variable} ${nunito.variable} ${patrick.variable}`}>
-      <body className="flex min-h-dvh flex-col">
+      <body
+        className="flex min-h-dvh flex-col"
+        style={{
+          backgroundImage: `linear-gradient(rgba(15,36,21,0.12), rgba(15,36,21,0.38)), url(${asset("/img/bg-forest.jpg")})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center top",
+          backgroundAttachment: "fixed",
+        }}
+      >
         <a
           href="#contenido"
           className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[200] focus:rounded-full focus:border-4 focus:border-bark-800 focus:bg-sun-400 focus:px-4 focus:py-2 focus:font-display focus:font-extrabold focus:text-bark-900"
